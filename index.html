@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Giảng Tương Tác: Luyện T/F/NG - 20 Slides</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .lesson-container {
+            background-color: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 900px;
+            margin-top: 20px;
+        }
+        .slide-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .slide-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+        }
+        .reading-passage {
+            background-color: #f7fafc;
+            border: 1px solid #e2e8f0;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-top: 1.5rem;
+            line-height: 1.8;
+            text-align: justify;
+        }
+        .option-label {
+            display: block;
+            background-color: #edf2f7;
+            padding: 0.8rem 1.25rem;
+            margin-bottom: 0.75rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+            font-size: 1rem;
+            color: #4a5568;
+            border: 1px solid #e2e8f0;
+        }
+        .option-label:hover {
+            background-color: #e2e8f0;
+            transform: translateY(-2px);
+        }
+        .option-input:checked + .option-label {
+            background-color: #63b3ed;
+            color: white;
+            border-color: #4299e1;
+            box-shadow: 0 4px 6px rgba(66, 153, 225, 0.3);
+        }
+        .option-input {
+            display: none;
+        }
+        .button {
+            padding: 0.8rem 1.5rem;
+            border-radius: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .button:hover:enabled {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        }
+        .button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .quiz-check-button {
+            background-color: #dc2626;
+            color: white;
+        }
+        .quiz-check-button:hover:enabled {
+            background-color: #b91c1c;
+        }
+        .lesson-nav-button {
+            background-color: #48bb78;
+            color: white;
+        }
+        .lesson-nav-button:hover:enabled {
+            background-color: #38a169;
+        }
+        .feedback-message {
+            margin-top: 1rem;
+            padding: 0.8rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+            font-size: 1rem;
+        }
+        .feedback-correct {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .feedback-incorrect {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .final-message {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2d3748;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        .restart-button {
+            background-color: #f6ad55;
+            color: white;
+            margin-top: 1rem;
+        }
+        .restart-button:hover:enabled {
+            background-color: #ed8936;
+        }
+    </style>
+</head>
+<body>
+    <div class="lesson-container">
+        <h1 class="text-3xl font-extrabold text-center text-gray-800 mb-6">Bài Giảng Tương Tác: Luyện T/F/NG - 20 Slides</h1>
+
+        <div id="lesson-slides">
+            <div id="slide-0" class="lesson-slide">
+                <h2 class="slide-title">Slide 1: Giới thiệu</h2>
+                <p class="slide-content">Chào mừng bạn đến với 20 bài luyện tập chuyên sâu về dạng bài **True, False, Not Given** trong IELTS Reading. Mỗi slide sẽ đưa ra một đoạn văn và một câu hỏi để bạn thực hành.</p>
+                <p class="slide-content">Hãy nhớ rằng: **True** (thông tin đúng), **False** (thông tin sai), và **Not Given** (không có thông tin).</p>
+                <p class="slide-content">Hãy cùng bắt đầu và chinh phục dạng bài này!</p>
+            </div>
+
+            <div id="slide-1" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 2: Bài tập 1</h2>
+                <div class="reading-passage">
+                    <p>The first public railway to use steam locomotives was the **Stockton and Darlington Railway** in England, which opened in **1825**. It was primarily designed to transport coal, but a passenger service was also available. This marked a major development in transportation, paving the way for the railway networks we see today. The first journey was a great success.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: The Stockton and Darlington Railway only transported coal and did not carry passengers.</p>
+                    <div id="quiz-1-options" class="mb-4">
+                        <input type="radio" name="quiz1" id="q1o1" value="True" class="option-input"><label for="q1o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz1" id="q1o2" value="False" class="option-input"><label for="q1o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz1" id="q1o3" value="Not Given" class="option-input"><label for="q1o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="1" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-1"></div>
+                </div>
+            </div>
+
+            <div id="slide-2" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 3: Bài tập 2</h2>
+                <div class="reading-passage">
+                    <p>Caffeine is a natural stimulant most commonly found in tea, coffee, and cacao plants. It works by stimulating the brain and central nervous system, helping people feel more alert and less tired. While moderate consumption is generally considered safe for most adults, excessive intake can lead to negative side effects like anxiety, high blood pressure, and insomnia.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: Caffeine can be consumed without any negative effects on the body.</p>
+                    <div id="quiz-2-options" class="mb-4">
+                        <input type="radio" name="quiz2" id="q2o1" value="True" class="option-input"><label for="q2o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz2" id="q2o2" value="False" class="option-input"><label for="q2o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz2" id="q2o3" value="Not Given" class="option-input"><label for="q2o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="2" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-2"></div>
+                </div>
+            </div>
+
+            <div id="slide-3" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 4: Bài tập 3</h2>
+                <div class="reading-passage">
+                    <p>The first successful satellite to orbit the Earth was **Sputnik 1**, launched by the Soviet Union on **October 4, 1957**. The satellite was a metallic sphere with four external radio antennas and was approximately the size of a beach ball. Its launch marked the start of the Space Age and triggered the Space Race between the United States and the Soviet Union.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: The launch of Sputnik 1 had a significant impact on international relations.</p>
+                    <div id="quiz-3-options" class="mb-4">
+                        <input type="radio" name="quiz3" id="q3o1" value="True" class="option-input"><label for="q3o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz3" id="q3o2" value="False" class="option-input"><label for="q3o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz3" id="q3o3" value="Not Given" class="option-input"><label for="q3o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="3" data-answer="True">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-3"></div>
+                </div>
+            </div>
+
+            <div id="slide-4" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 5: Bài tập 4</h2>
+                <div class="reading-passage">
+                    <p>The world's oceans cover more than **70% of the Earth's surface** and are home to over 90% of all life. They play a crucial role in regulating our planet's climate, absorbing a significant amount of the carbon dioxide from the atmosphere. Unfortunately, they are also facing severe threats from pollution, overfishing, and climate change, which are endangering marine ecosystems.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: The world's oceans are the least polluted areas on the planet.</p>
+                    <div id="quiz-4-options" class="mb-4">
+                        <input type="radio" name="quiz4" id="q4o1" value="True" class="option-input"><label for="q4o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz4" id="q4o2" value="False" class="option-input"><label for="q4o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz4" id="q4o3" value="Not Given" class="option-input"><label for="q4o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="4" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-4"></div>
+                </div>
+            </div>
+
+            <div id="slide-5" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 6: Bài tập 5</h2>
+                <div class="reading-passage">
+                    <p>Laughter is a physical reaction in humans consisting usually of rhythmic, often audible, contractions of the diaphragm and other parts of the respiratory system. It is often a response to humorous stimuli. Research has shown that laughter can have numerous benefits for both physical and mental health, including reducing stress hormones and improving mood. It is believed that adults laugh much less frequently than children do.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: Laughter is primarily an emotional response to sadness.</p>
+                    <div id="quiz-5-options" class="mb-4">
+                        <input type="radio" name="quiz5" id="q5o1" value="True" class="option-input"><label for="q5o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz5" id="q5o2" value="False" class="option-input"><label for="q5o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz5" id="q5o3" value="Not Given" class="option-input"><label for="q5o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="5" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-5"></div>
+                </div>
+            </div>
+
+            <div id="slide-6" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 7: Bài tập 6</h2>
+                <div class="reading-passage">
+                    <p>The world's first national park was **Yellowstone National Park**, established in the United States in **1872**. The park spans an area of **8,983 square kilometers** (3,468.5 square miles) and is famous for its wildlife, geysers, and hot springs. Its establishment inspired the creation of national parks around the world, making it a pioneer in the conservation movement.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: Yellowstone National Park is located in Canada.</p>
+                    <div id="quiz-6-options" class="mb-4">
+                        <input type="radio" name="quiz6" id="q6o1" value="True" class="option-input"><label for="q6o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz6" id="q6o2" value="False" class="option-input"><label for="q6o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz6" id="q6o3" value="Not Given" class="option-input"><label for="q6o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="6" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-6"></div>
+                </div>
+            </div>
+
+            <div id="slide-7" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 8: Bài tập 7</h2>
+                <div class="reading-passage">
+                    <p>A recent survey on consumer trends found that a significant majority of shoppers now prefer to buy products from companies that have a clear commitment to environmental sustainability. The survey, which involved **5,000 participants** across Europe, showed that consumers are willing to pay up to 10% more for eco-friendly goods. The most popular green products were those related to home cleaning and personal care.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: All shoppers in Europe are willing to pay more for eco-friendly goods.</p>
+                    <div id="quiz-7-options" class="mb-4">
+                        <input type="radio" name="quiz7" id="q7o1" value="True" class="option-input"><label for="q7o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz7" id="q7o2" value="False" class="option-input"><label for="q7o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz7" id="q7o3" value="Not Given" class="option-input"><label for="q7o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="7" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-7"></div>
+                </div>
+            </div>
+
+            <div id="slide-8" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 9: Bài tập 8</h2>
+                <div class="reading-passage">
+                    <p>The Rosetta Stone is a granite slab that was discovered in **1799** by French soldiers in Egypt. The stone is inscribed with three versions of a decree issued in 196 BC during the Ptolemaic dynasty. The top and middle texts are in ancient Egyptian hieroglyphic and Demotic scripts, respectively, while the bottom text is in ancient Greek. The existence of the Greek text allowed scholars to finally decipher the hieroglyphs.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: The Rosetta Stone contains a text written in Latin.</p>
+                    <div id="quiz-8-options" class="mb-4">
+                        <input type="radio" name="quiz8" id="q8o1" value="True" class="option-input"><label for="q8o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz8" id="q8o2" value="False" class="option-input"><label for="q8o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz8" id="q8o3" value="Not Given" class="option-input"><label for="q8o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="8" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-8"></div>
+                </div>
+            </div>
+
+            <div id="slide-9" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 10: Bài tập 9</h2>
+                <div class="reading-passage">
+                    <p>The Great Barrier Reef, off the coast of Queensland, Australia, is the world's largest coral reef system. It is composed of over **2,900 individual reefs** and **900 islands**. The reef supports an immense diversity of life and is one of the most popular tourist destinations in Australia. However, it is under increasing threat from climate change, ocean acidification, and pollution.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: The Great Barrier Reef is facing no major threats from tourism.</p>
+                    <div id="quiz-9-options" class="mb-4">
+                        <input type="radio" name="quiz9" id="q9o1" value="True" class="option-input"><label for="q9o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz9" id="q9o2" value="False" class="option-input"><label for="q9o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz9" id="q9o3" value="Not Given" class="option-input"><label for="q9o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="9" data-answer="Not Given">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-9"></div>
+                </div>
+            </div>
+
+            <div id="slide-10" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 11: Bài tập 10</h2>
+                <div class="reading-passage">
+                    <p>The oldest known living tree in the world is a bristlecone pine named "**Methuselah**", located in the White Mountains of California. It is estimated to be over **4,800 years old**. The exact location of the tree is a closely guarded secret to protect it from vandalism. Another tree of the same species, found in the same area, was cut down in the 1960s and found to be even older.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: The tree named "Methuselah" is the oldest living tree in the world that has been publicly identified.</p>
+                    <div id="quiz-10-options" class="mb-4">
+                        <input type="radio" name="quiz10" id="q10o1" value="True" class="option-input"><label for="q10o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz10" id="q10o2" value="False" class="option-input"><label for="q10o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz10" id="q10o3" value="Not Given" class="option-input"><label for="q10o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="10" data-answer="True">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-10"></div>
+                </div>
+            </div>
+
+            <div id="slide-11" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 12: Bài tập 11</h2>
+                <div class="reading-passage">
+                    <p>A new study on the effects of sleep on memory has found that deep sleep is crucial for consolidating new information. The study, conducted by researchers at the University of Cambridge, involved a group of **100 participants**. The participants who had a full night of deep sleep performed significantly better on memory tests than those who were sleep-deprived. The research was published in the journal "Sleep Science".</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: The study was conducted on a group of young students.</p>
+                    <div id="quiz-11-options" class="mb-4">
+                        <input type="radio" name="quiz11" id="q11o1" value="True" class="option-input"><label for="q11o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz11" id="q11o2" value="False" class="option-input"><label for="q11o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz11" id="q11o3" value="Not Given" class="option-input"><label for="q11o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="11" data-answer="Not Given">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-11"></div>
+                </div>
+            </div>
+
+            <div id="slide-12" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 13: Bài tập 12</h2>
+                <div class="reading-passage">
+                    <p>The first successful circumnavigation of the globe was completed by a Spanish expedition commanded by **Ferdinand Magellan** in **1522**. Although Magellan died during the voyage in the Philippines, his ship, the Victoria, returned to Spain, completing the journey. The voyage took approximately **three years** to complete and proved that the Earth was round and much larger than previously thought.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: Ferdinand Magellan lived to see his expedition successfully return to Spain.</p>
+                    <div id="quiz-12-options" class="mb-4">
+                        <input type="radio" name="quiz12" id="q12o1" value="True" class="option-input"><label for="q12o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz12" id="q12o2" value="False" class="option-input"><label for="q12o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz12" id="q12o3" value="Not Given" class="option-input"><label for="q12o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="12" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-12"></div>
+                </div>
+            </div>
+
+            <div id="slide-13" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 14: Bài tập 13</h2>
+                <div class="reading-passage">
+                    <p>The first mobile phone call was made in **1973** by Motorola employee **Martin Cooper** to his rival at Bell Labs. The device he used was a prototype that weighed around **1.1 kilograms** (2.4 pounds). It took another ten years for the first commercial mobile phone to become available to the public. The price of this first commercial phone was extremely high, making it a luxury item for the wealthy.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: Martin Cooper worked for Bell Labs at the time of the first mobile phone call.</p>
+                    <div id="quiz-13-options" class="mb-4">
+                        <input type="radio" name="quiz13" id="q13o1" value="True" class="option-input"><label for="q13o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz13" id="q13o2" value="False" class="option-input"><label for="q13o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz13" id="q13o3" value="Not Given" class="option-input"><label for="q13o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="13" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-13"></div>
+                </div>
+            </div>
+
+            <div id="slide-14" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 15: Bài tập 14</h2>
+                <div class="reading-passage">
+                    <p>The city of Tokyo has one of the most efficient public transportation systems in the world, primarily centered around its extensive railway network. The system is known for its punctuality and cleanliness, with trains arriving and departing almost exactly on time. This efficiency is a key factor in why so many of its residents choose to use public transport over driving their own cars.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: Most residents in Tokyo prefer to use private cars over public transportation.</p>
+                    <div id="quiz-14-options" class="mb-4">
+                        <input type="radio" name="quiz14" id="q14o1" value="True" class="option-input"><label for="q14o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz14" id="q14o2" value="False" class="option-input"><label for="q14o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz14" id="q14o3" value="Not Given" class="option-input"><label for="q14o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="14" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-14"></div>
+                </div>
+            </div>
+
+            <div id="slide-15" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 16: Bài tập 15</h2>
+                <div class="reading-passage">
+                    <p>The human species has a remarkable ability to adapt to a wide range of environments, from the freezing temperatures of the Arctic to the blistering heat of deserts. This adaptability is the result of millions of years of evolution, which has allowed us to develop both physical and behavioral traits that help us survive in diverse habitats. This process is often a slow and gradual one, taking generations to manifest.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: Human adaptability is a fast process that occurs within a single generation.</p>
+                    <div id="quiz-15-options" class="mb-4">
+                        <input type="radio" name="quiz15" id="q15o1" value="True" class="option-input"><label for="q15o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz15" id="q15o2" value="False" class="option-input"><label for="q15o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz15" id="q15o3" value="Not Given" class="option-input"><label for="q15o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="15" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-15"></div>
+                </div>
+            </div>
+
+            <div id="slide-16" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 17: Bài tập 16</h2>
+                <div class="reading-passage">
+                    <p>The world's largest desert is the Antarctic Polar Desert, which covers almost **14 million square kilometers**. It is larger than the Sahara Desert, which is the world's largest hot desert. The Antarctic is considered a desert because of its extremely low precipitation, with an average of only **200 mm of rain** per year along the coast and much less inland.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: The Sahara Desert is larger than the Antarctic Polar Desert.</p>
+                    <div id="quiz-16-options" class="mb-4">
+                        <input type="radio" name="quiz16" id="q16o1" value="True" class="option-input"><label for="q16o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz16" id="q16o2" value="False" class="option-input"><label for="q16o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz16" id="q16o3" value="Not Given" class="option-input"><label for="q16o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="16" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-16"></div>
+                </div>
+            </div>
+
+            <div id="slide-17" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 18: Bài tập 17</h2>
+                <div class="reading-passage">
+                    <p>The practice of coffee brewing dates back centuries, with the earliest credible evidence of coffee drinking appearing in the **middle of the 15th century** in the Sufi shrines of Yemen. From there, it spread to other parts of the Middle East and North Africa. The first European to write about coffee was **Leonhard Rauwolf**, a German botanist, in **1583**. He described it as a beneficial drink that was popular among people in the Middle East.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: Coffee was first discovered by a German botanist.</p>
+                    <div id="quiz-17-options" class="mb-4">
+                        <input type="radio" name="quiz17" id="q17o1" value="True" class="option-input"><label for="q17o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz17" id="q17o2" value="False" class="option-input"><label for="q17o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz17" id="q17o3" value="Not Given" class="option-input"><label for="q17o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="17" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-17"></div>
+                </div>
+            </div>
+
+            <div id="slide-18" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 19: Bài tập 18</h2>
+                <div class="reading-passage">
+                    <p>The invention of the internet has had a profound impact on global communication, allowing people from different parts of the world to connect instantly. This has led to a major increase in international trade and collaboration. However, the rise of the internet has also raised concerns about cyber security and data privacy. It has also made some people feel more isolated from their local communities, as they spend more time online.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: A positive consequence of the internet is a stronger sense of community.</p>
+                    <div id="quiz-18-options" class="mb-4">
+                        <input type="radio" name="quiz18" id="q18o1" value="True" class="option-input"><label for="q18o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz18" id="q18o2" value="False" class="option-input"><label for="q18o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz18" id="q18o3" value="Not Given" class="option-input"><label for="q18o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="18" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-18"></div>
+                </div>
+            </div>
+
+            <div id="slide-19" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 20: Bài tập 19</h2>
+                <div class="reading-passage">
+                    <p>The city of Machu Picchu, a 15th-century Inca citadel, is located in the Eastern Cordillera of southern Peru. It is one of the most famous and enigmatic archaeological sites in the world. The site was built as an estate for the Inca emperor **Pachacuti** (1438–1472). The exact purpose of the city remains a mystery, although it is believed to have been a ceremonial or sacred site.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: The city of Machu Picchu was built by Emperor Pachacuti for his family.</p>
+                    <div id="quiz-19-options" class="mb-4">
+                        <input type="radio" name="quiz19" id="q19o1" value="True" class="option-input"><label for="q19o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz19" id="q19o2" value="False" class="option-input"><label for="q19o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz19" id="q19o3" value="Not Given" class="option-input"><label for="q19o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="19" data-answer="Not Given">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-19"></div>
+                </div>
+            </div>
+
+            <div id="slide-20" class="lesson-slide hidden">
+                <h2 class="slide-title">Slide 21: Bài tập 20</h2>
+                <div class="reading-passage">
+                    <p>The concept of a vegetarian diet, which excludes meat, poultry, and seafood, has existed for thousands of years. The earliest known vegetarian societies were in ancient India and Greece. Today, vegetarianism is practiced for a variety of reasons, including ethical concerns about animal welfare, environmental protection, and personal health. Many people report feeling more energetic after adopting a vegetarian diet, but this is not always the case for everyone.</p>
+                </div>
+                <div class="interactive-section mt-8 p-4 bg-blue-50 rounded-lg border border-blue-200">
+                    <p class="font-semibold text-blue-800 mb-4">Câu hỏi: Every vegetarian feels more energetic after changing their diet.</p>
+                    <div id="quiz-20-options" class="mb-4">
+                        <input type="radio" name="quiz20" id="q20o1" value="True" class="option-input"><label for="q20o1" class="option-label">A. True</label>
+                        <input type="radio" name="quiz20" id="q20o2" value="False" class="option-input"><label for="q20o2" class="option-label">B. False</label>
+                        <input type="radio" name="quiz20" id="q20o3" value="Not Given" class="option-input"><label for="q20o3" class="option-label">C. Not Given</label>
+                    </div>
+                    <div class="flex justify-center gap-4">
+                        <button class="button quiz-check-button" data-quiz-id="20" data-answer="False">Kiểm Tra</button>
+                    </div>
+                    <div class="feedback-message hidden" id="feedback-20"></div>
+                </div>
+            </div>
+
+            <div id="final-screen" class="lesson-slide hidden">
+                <h2 class="slide-title">Hoàn Thành Bài Giảng!</h2>
+                <p class="final-message">🎉 Chúc mừng! Bạn đã hoàn thành 20 bài luyện tập T/F/NG trong IELTS Reading.</p>
+                <button id="restart-lesson-button" class="button restart-button w-full mt-8">Học Lại Bài Giảng</button>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center mt-8">
+            <button id="prev-slide-button" class="button lesson-nav-button" disabled>Slide Trước</button>
+            <span id="slide-indicator" class="text-lg font-semibold text-gray-700">Slide 1 / 20</span>
+            <button id="next-slide-button" class="button lesson-nav-button">Slide Tiếp Theo</button>
+        </div>
+    </div>
+
+    <script>
+        let currentSlideIndex = 0;
+        const slides = document.querySelectorAll('.lesson-slide');
+        const prevButton = document.getElementById('prev-slide-button');
+        const nextButton = document.getElementById('next-slide-button');
+        const slideIndicator = document.getElementById('slide-indicator');
+        const restartLessonButton = document.getElementById('restart-lesson-button');
+        const totalLessonSlides = slides.length - 1;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.add('hidden');
+                if (i === index) {
+                    slide.classList.remove('hidden');
+                }
+            });
+
+            prevButton.disabled = (index === 0);
+            
+            if (index < totalLessonSlides) {
+                nextButton.classList.remove('hidden');
+            } else {
+                nextButton.classList.add('hidden');
+            }
+
+            if (index < totalLessonSlides) {
+                slideIndicator.textContent = `Slide ${index + 1} / ${totalLessonSlides}`;
+            } else {
+                slideIndicator.textContent = `Hoàn thành!`;
+            }
+        }
+
+        prevButton.addEventListener('click', () => {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--;
+                showSlide(currentSlideIndex);
+            }
+        });
+
+        nextButton.addEventListener('click', () => {
+            if (currentSlideIndex < totalLessonSlides) {
+                currentSlideIndex++;
+                showSlide(currentSlideIndex);
+            }
+        });
+
+        restartLessonButton.addEventListener('click', () => {
+            currentSlideIndex = 0;
+            showSlide(currentSlideIndex);
+            document.querySelectorAll('.interactive-section input').forEach(input => {
+                input.disabled = false;
+                input.checked = false;
+            });
+            document.querySelectorAll('.feedback-message').forEach(feedback => {
+                feedback.classList.add('hidden');
+                feedback.textContent = '';
+                feedback.classList.remove('feedback-correct', 'feedback-incorrect');
+            });
+            document.querySelectorAll('.quiz-check-button').forEach(button => {
+                button.disabled = true;
+                button.classList.remove('hidden');
+            });
+        });
+
+        document.querySelectorAll('.quiz-check-button').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const quizId = e.target.dataset.quizId;
+                const correctAnswer = e.target.dataset.answer;
+                const feedbackDiv = document.getElementById(`feedback-${quizId}`);
+                const selectedOption = document.querySelector(`input[name="quiz${quizId}"]:checked`);
+                
+                feedbackDiv.classList.remove('hidden', 'feedback-correct', 'feedback-incorrect');
+                
+                if (selectedOption && selectedOption.value === correctAnswer) {
+                    feedbackDiv.classList.add('feedback-correct');
+                    feedbackDiv.textContent = 'Chính xác! 🎉';
+                    
+                    e.target.disabled = true;
+                    setTimeout(() => {
+                        currentSlideIndex++;
+                        showSlide(currentSlideIndex);
+                    }, 1500);
+                } else {
+                    feedbackDiv.classList.add('feedback-incorrect');
+                    feedbackDiv.textContent = 'Chưa đúng, hãy thử lại!';
+                }
+            });
+        });
+
+        document.querySelectorAll('.interactive-section input[type="radio"]').forEach(input => {
+            input.addEventListener('change', (e) => {
+                const quizId = e.target.name.replace('quiz', '');
+                const checkButton = document.querySelector(`.quiz-check-button[data-quiz-id="${quizId}"]`);
+                if (checkButton) {
+                    checkButton.disabled = false;
+                }
+            });
+        });
+
+        document.querySelectorAll('.quiz-check-button').forEach(button => {
+            button.disabled = true;
+        });
+
+        showSlide(currentSlideIndex);
+    </script>
+</body>
+</html>
